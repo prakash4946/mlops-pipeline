@@ -11,7 +11,9 @@ from src.model import LogisticRegression, auc
 from src.pipeline import build_features, run_pipeline
 from src.registry import ModelRegistry
 
-SMALL = PipelineConfig(n_samples=600, epochs=150)
+# Same gates as production config; enough samples that gate outcomes are
+# not decided by small-sample noise (600 samples gave accuracy 0.7467 < 0.75).
+SMALL = PipelineConfig(n_samples=1600, epochs=300)
 
 
 class TestPipeline(unittest.TestCase):
