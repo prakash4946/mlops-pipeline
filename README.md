@@ -27,7 +27,8 @@ miss quality bars from being registered, and to reproduce a run.
 - **Registry** (`artifacts/registry.json`): each entry records version
   (monotonic per model name), run_id = hash(data, config), metrics, all three
   hashes, full config, and artifact path (`.npz` with weights + scaler stats).
-- **CI** (`.github/workflows/ci.yml`): install, run pipeline, run tests on
+- **CI** (`ci/github-actions-ci.yml`): GitHub Actions workflow template — copy it to
+  `.github/workflows/ci.yml` to enable it; it installs deps, runs the pipeline and tests on
   push/PR. Provided for the published repo; it has not been executed on
   GitHub from this local build.
 
