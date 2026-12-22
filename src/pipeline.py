@@ -83,7 +83,11 @@ def run_pipeline(config: PipelineConfig, artifacts_dir: str | Path = "artifacts"
     if gates["passed"]:
         registry = ModelRegistry(artifacts / "registry.json")
         version = len(registry.list(config.model_name)) + 1
-        artifact_path = artifacts / f"{config.model_name}_v{version}.npz"
+        artifact_path = (artifacts / f"{config.model_name}_v{version}.npz").resolve()
+        # Defense in depth: even if config validation is bypassed, the
+        # artifact must stay inside artifacts_dir.
+        if artifacts.resolve() not in artifact_path.parents:
+            raise ValueError("artifact path escapes artifacts_dir")
         np.savez(artifact_path, weights=model.weights, bias=model.bias,
                  feature_mean=mean, feature_std=std)
         registry_entry = registry.register({
